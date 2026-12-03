@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Piezas Transmedia — La Red de Apoyo UNSA</title>
+	<style>
+		:root {
+			--ink: #2b1919;
+			--muted: #56443e;
+			--paper: #fff8eb;
+			--surface: #f8ead8;
+			--white: #fffdf8;
+			--burgundy: #7d1737;
+			--burgundy-dark: #5e102a;
+			--ochre: #df8c19;
+			--line: #e4d3bc;
+		}
+		*, *::before, *::after { box-sizing: border-box; }
+		body {
+			margin: 0;
+			background: radial-gradient(ellipse at 10% 0%, rgba(223, 140, 25, 0.1), transparent 32rem), var(--paper);
+			color: var(--ink);
+			font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+		}
+		.page { width: min(1080px, 100% - 40px); margin: 28px auto 56px; }
+		.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+		.brand { color: var(--burgundy-dark); font-size: 14px; font-weight: 850; letter-spacing: 0.02em; }
+		.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+		.nav-links a {
+			padding: 8px 14px;
+			border: 1px solid var(--line);
+			border-radius: 999px;
+			background: rgba(255, 253, 248, 0.8);
+			color: var(--burgundy-dark);
+			font-size: 13px;
+			font-weight: 750;
+			text-decoration: none;
+			transition: background 160ms ease, transform 160ms ease;
+		}
+		.nav-links a:hover, .nav-links a[aria-current="page"] { background: var(--burgundy); color: #fff; transform: translateY(-1px); }
+		:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+		.notice a { color: var(--burgundy); font-weight: 700; }
+		.notice a:hover { color: var(--burgundy-dark); }
+		.banner {
+			padding: clamp(28px, 6vw, 64px);
+			border: 1px solid rgba(125, 23, 55, 0.18);
+			border-radius: 24px;
+			background: linear-gradient(120deg, rgba(255, 253, 248, 0.98) 20%, rgba(248, 234, 216, 0.88));
+			box-shadow: 0 18px 50px rgba(94, 16, 42, 0.08);
+			margin-bottom: 24px;
+		}
+		.eyebrow, .section-kicker {
+			display: inline-block;
+			color: var(--burgundy);
+			font-size: 12px;
+			font-weight: 850;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+		.eyebrow { padding: 6px 11px; border-radius: 999px; background: rgba(125, 23, 55, 0.08); margin-bottom: 16px; }
+		h1, h2, h3 { margin-top: 0; color: var(--burgundy-dark); line-height: 1.2; }
+		h1 { max-width: 760px; font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -0.045em; margin-bottom: 14px; }
+		h2 { font-size: 1.4rem; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin: 42px 0 20px; }
+		h3 { font-size: 1.1rem; margin-bottom: 8px; }
+		p { color: var(--muted); margin-top: 0; }
+		.lead { max-width: 680px; font-size: clamp(1rem, 2vw, 1.18rem); }
+		.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+		.button-link, .print-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 44px;
+			padding: 10px 18px;
+			border: 1px solid var(--burgundy);
+			border-radius: 999px;
+			background: var(--burgundy);
+			color: #fff;
+			font: inherit;
+			font-size: 14px;
+			font-weight: 750;
+			text-decoration: none;
+			cursor: pointer;
+			transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+		}
+		.button-link:hover, .print-btn:hover { background: var(--burgundy-dark); box-shadow: 0 8px 20px rgba(94, 16, 42, 0.16); transform: translateY(-1px); }
+		.button-link.secondary { border-color: var(--line); background: var(--white); color: var(--burgundy-dark); }
+		.button-link.secondary:hover { background: var(--surface); }
+		.notice { padding: 16px 20px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); margin-bottom: 28px; font-size: 14.5px; }
+		.section-kicker { color: var(--ochre); margin-bottom: 4px; }
+		.carousel-section { scroll-margin-top: 20px; }
+		.carousel-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+		.carousel-heading h2 { flex: 1; }
+		.carousel-heading p { max-width: 330px; margin: 0 0 20px; font-size: 14px; }
+		.carousel { margin-bottom: 34px; }
+		.carousel-window { overflow: visible; border-radius: 17px; }
+		.carousel-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+		.carousel.is-ready .carousel-window {
+			overflow: hidden;
+			height: var(--carousel-height, auto);
+			transition: height 260ms ease;
+		}
+		.carousel.is-ready .carousel-track {
+			display: flex;
+			width: 100%;
+			gap: 0;
+			align-items: flex-start;
+			transition: transform 320ms ease;
+		}
+		.slide-card {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			min-width: 0;
+			padding: 17px;
+			border: 1px solid var(--line);
+			border-radius: 16px;
+			background: var(--white);
+			box-shadow: 0 8px 24px rgba(94, 16, 42, 0.045);
+			transition: transform 160ms ease, box-shadow 160ms ease;
+		}
+		.carousel.is-ready .slide-card { flex: 0 0 100%; }
+		.slide-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(94, 16, 42, 0.1); }
+		.slide-num { display: inline-block; align-self: flex-start; color: var(--ochre); font-size: 12px; font-weight: 850; margin-bottom: 7px; }
+		.slide-card img { display: block; width: auto; max-width: 100%; max-height: min(68vh, 680px); aspect-ratio: auto; object-fit: contain; border-radius: 11px; margin: 0 auto; }
+		.slide-card > h3, .slide-card > p {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+		.slide-card > .visual-note {
+			position: static;
+			width: auto;
+			height: auto;
+			margin: 10px 0 0;
+			padding: 8px 10px;
+			overflow: visible;
+			border-radius: 8px;
+			background: var(--surface);
+			color: var(--muted);
+			font-size: 12px;
+			text-align: center;
+			clip: auto;
+			white-space: normal;
+		}
+		.slide-card--text { justify-content: center; min-height: min(46vh, 400px); text-align: center; }
+		.slide-card--text > h3, .slide-card--text > p {
+			position: static;
+			width: auto;
+			height: auto;
+			margin: 0;
+			overflow: visible;
+			clip: auto;
+			white-space: normal;
+		}
+		.slide-card--text > h3 { max-width: 680px; margin-bottom: 12px; font-size: clamp(1.6rem, 4vw, 2.5rem); }
+		.slide-card--text > p { max-width: 620px; font-size: 1.05rem; }
+		.carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+		.carousel-arrow {
+			display: inline-flex;
+			min-width: 44px;
+			min-height: 44px;
+			align-items: center;
+			justify-content: center;
+			border: 1px solid var(--line);
+			border-radius: 50%;
+			background: var(--white);
+			color: var(--burgundy-dark);
+			font-size: 20px;
+			cursor: pointer;
+			transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+		}
+		.carousel-arrow:hover { transform: translateY(-1px); background: var(--burgundy); color: #fff; }
+		.carousel-pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+		.carousel-dot {
+			width: 12px;
+			height: 12px;
+			padding: 0;
+			border: 0;
+			border-radius: 50%;
+			background: var(--line);
+			cursor: pointer;
+		}
+		.carousel-dot[aria-current="true"] { width: 28px; border-radius: 999px; background: var(--burgundy); }
+		.carousel-status { min-width: 90px; color: var(--muted); font-size: 13px; text-align: right; }
+		.carousel-controls[hidden] { display: none; }
+		.next-piece { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 30px; padding: 22px 24px; border-radius: 17px; background: var(--burgundy-dark); color: #fff; }
+		.next-piece h2 { margin: 0 0 6px; padding: 0; border: 0; color: #fff; font-size: 1.25rem; }
+		.next-piece p { margin: 0; color: rgba(255, 255, 255, 0.78); }
+		.next-piece .button-link { border-color: #fff; background: #fff; color: var(--burgundy-dark); }
+		.next-piece .button-link:hover { background: var(--surface); }
+		footer { margin-top: 32px; }
+		@media (max-width: 700px) {
+			.page { width: min(100% - 24px, 1080px); margin-top: 14px; }
+			.site-nav { align-items: flex-start; flex-direction: column; }
+			.carousel-heading { align-items: flex-start; flex-direction: column; gap: 0; }
+			.carousel-heading p { margin: -10px 0 18px; }
+		}
+		@media (max-width: 480px) {
+			.carousel-controls { gap: 8px; }
+			.carousel-arrow { min-width: 40px; min-height: 40px; }
+			.carousel-pagination { gap: 6px; }
+			.carousel-dot { width: 10px; height: 10px; }
+			.carousel-dot[aria-current="true"] { width: 20px; }
+			.carousel-status { min-width: 76px; font-size: 12px; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+		}
+		@media print {
+			.print-btn, .site-nav, .next-piece, .carousel-controls { display: none !important; }
+			body { background: #fff; }
+			.page { width: 100%; margin: 0; }
+			.banner, .slide-card { box-shadow: none; }
+			.carousel-window { overflow: visible !important; }
+			.carousel.is-ready .carousel-window { height: auto !important; }
+			.carousel.is-ready .carousel-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; transform: none !important; }
+			.carousel.is-ready .slide-card { flex: initial; break-inside: avoid; }
+			.slide-card > h3, .slide-card > p { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; }
+			.slide-card img { width: 100%; max-height: none; }
+		}
+	</style>
+</head>
+<body>
+	<main class="page">
+		<nav class="site-nav" aria-label="Navegación principal">
+			<span class="brand">La Red de Apoyo UNSA</span>
+			<div class="nav-links">
+				<a href="Transmedia.html">01 · Kit Digital</a>
+				<a href="Piezas-Transmedia.html" aria-current="page">02 · Piezas transmedia</a>
+			</div>
+		</nav>
+
+		<header class="banner">
+			<span class="eyebrow">Piezas transmedia · Pieza 02 de 02</span>
+			<h1>Ideas claras para moverte por la UNSA.</h1>
+			<p class="lead">Tres carruseles para acompañar tus primeros días: respuestas a dudas frecuentes, servicios universitarios y una guía sencilla para ubicar tus aulas.</p>
+			<div class="hero-actions">
+				<a class="button-link" href="#carrusel-1">Ver los carruseles <span aria-hidden="true">&nbsp;↓</span></a>
+				<a class="button-link secondary" href="Transmedia.html">Volver al Kit Digital</a>
+				<button class="print-btn" type="button" onclick="window.print()">Guardar o imprimir como PDF</button>
+			</div>
+		</header>
+
+		<div class="notice">
+			<strong>Información responsable:</strong> Los requisitos, horarios y fechas pueden cambiar. Confirma los datos en los canales oficiales de tu escuela profesional y de la <a href="https://www.unsa.edu.pe/" target="_blank" rel="noopener noreferrer">UNSA</a>. Las láminas son material estudiantil orientativo.
+		</div>
+
+		<section class="carousel-section" id="carrusel-1" aria-labelledby="carousel-1-title">
+			<span class="section-kicker">Carrusel 01 · Primeros días</span>
+			<div class="carousel-heading">
+				<h2 id="carousel-1-title">5 dudas que nadie pregunta el primer día</h2>
+				<p>Empezar con dudas es normal. Tener pasos claros ayuda a sentirte en casa.</p>
+			</div>
+			<div class="carousel" data-carousel>
+				<div class="carousel-window" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Carrusel 1: cinco dudas del primer día">
+					<div class="carousel-track">
+				<article class="slide-card">
+					<span class="slide-num">Lámina 1 · Portada</span>
+					<img src="imagenes/imagen10.jpg" alt="" loading="lazy" decoding="async">
+					<h3>5 dudas que nadie pregunta el primer día en la UNSA</h3>
+					<p>Empezar con dudas es normal. Lo que ayuda es tener pasos claros.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 2 · Duda 1</span>
+					<img src="imagenes/imagen12.jpg" alt="" loading="lazy" decoding="async">
+					<h3>¿Cómo leer el código de mi aula?</h3>
+					<p>Ubica primero el pabellón o bloque, luego el piso y el número de aula. Llega antes de la hora para revisar el croquis del área.</p>
+					<p class="visual-note">El horario y los códigos de la imagen son ilustrativos; usa los de tu horario oficial.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 3 · Duda 2</span>
+					<img src="imagenes/imagen11.jpg" alt="" loading="lazy" decoding="async">
+					<h3>¿Y si me da vergüenza preguntar?</h3>
+					<p>Preguntar ahorra vueltas innecesarias. Consulta con compañeros, tutores pares o en los puntos de orientación del campus.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 4 · Duda 3</span>
+					<img src="imagenes/imagen13.jpg" alt="" loading="lazy" decoding="async">
+					<h3>¿Dónde reviso horarios y avisos reales?</h3>
+					<p>Confía solo en los canales oficiales de tu escuela y plataformas institucionales de la UNSA, no en rumores de pasillo.</p>
+					<p class="visual-note">Los avisos de la imagen son ilustrativos, no son comunicados oficiales.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 5 · Dudas 4 y 5</span>
+					<img src="imagenes/imagen7.jpg" alt="" loading="lazy" decoding="async">
+					<h3>¿Tengo que entender todo hoy?</h3>
+					<p>No. La primera semana es para ubicar lo básico —aulas, biblioteca, comedor, trámites y Bienestar Universitario— e ir asentando tu rutina paso a paso.</p>
+				</article>
+				<article class="slide-card slide-card--text">
+					<span class="slide-num">Lámina 6 · Cierre</span>
+					<h3>Sigue explorando.</h3>
+					<p>Consulta las orientaciones y recursos del Kit Digital cuando lo necesites.</p>
+				</article>
+					</div>
+				</div>
+				<div class="carousel-controls" hidden>
+					<button class="carousel-arrow" type="button" data-previous aria-label="Lámina anterior">‹</button>
+					<div class="carousel-pagination" aria-label="Selecciona una lámina"></div>
+					<span class="carousel-status" aria-live="polite"></span>
+					<button class="carousel-arrow" type="button" data-next aria-label="Siguiente lámina">›</button>
+				</div>
+			</div>
+		</section>
+
+		<section class="carousel-section" id="carrusel-2" aria-labelledby="carousel-2-title">
+			<span class="section-kicker">Carrusel 02 · Servicios</span>
+			<div class="carousel-heading">
+				<h2 id="carousel-2-title">Guía exprés del comedor y la biblioteca</h2>
+				<p>Lo esencial para aprovechar servicios gratuitos sin perderte en el intento.</p>
+			</div>
+			<div class="carousel" data-carousel>
+				<div class="carousel-window" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Carrusel 2: comedor y biblioteca">
+					<div class="carousel-track">
+				<article class="slide-card">
+					<span class="slide-num">Lámina 1 · Portada</span>
+					<img src="imagenes/imagen8.jpg" alt="" loading="lazy" decoding="async">
+					<h3>Guía exprés: comedor universitario y biblioteca</h3>
+					<p>Lo esencial para aprovechar servicios gratuitos sin perderte en el intento.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 2 · Ubicación</span>
+					<img src="imagenes/imagen14.jpg" alt="" loading="lazy" decoding="async">
+					<h3>Ubica el acceso antes de que empiece el movimiento.</h3>
+					<p>Revisa el plano del campus y consulta en tu facultad o en los canales oficiales cómo se organiza el acceso para ingresantes.</p>
+					<p class="visual-note">Mapa ilustrativo; confirma el acceso en fuentes oficiales.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 3 · Comedor</span>
+					<img src="imagenes/imagen16.jpg" alt="" loading="lazy" decoding="async">
+					<h3>Comedor: organiza tus tiempos con anticipación.</h3>
+					<p>Verifica requisitos vigentes, horarios y normas directamente en los medios oficiales de la UNSA.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 4 · Biblioteca</span>
+					<img src="imagenes/imagen15.jpg" alt="" loading="lazy" decoding="async">
+					<h3>Biblioteca: tu espacio de estudio y consulta.</h3>
+					<p>Ideal para repasar entre clases o avanzar trabajos. Revisa horarios y reglas en fuentes oficiales.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 5 · Vigencia</span>
+					<h3>Las fechas y requisitos cambian cada semestre.</h3>
+					<img src="imagenes/imagen5.jpg" alt="" loading="lazy" decoding="async">
+					<p>Guarda el portal oficial de la UNSA para confirmar siempre información vigente.</p>
+				</article>
+				<article class="slide-card slide-card--text">
+					<span class="slide-num">Lámina 6 · Cierre</span>
+					<h3>Lleva este resumen en tu celular.</h3>
+					<p>Accede al Kit Digital en PDF y a la cápsula de audio <em>Guía universitaria</em> (1:55).</p>
+				</article>
+					</div>
+				</div>
+				<div class="carousel-controls" hidden>
+					<button class="carousel-arrow" type="button" data-previous aria-label="Lámina anterior">‹</button>
+					<div class="carousel-pagination" aria-label="Selecciona una lámina"></div>
+					<span class="carousel-status" aria-live="polite"></span>
+					<button class="carousel-arrow" type="button" data-next aria-label="Siguiente lámina">›</button>
+				</div>
+			</div>
+		</section>
+
+		<section class="carousel-section" id="carrusel-3" aria-labelledby="carousel-3-title">
+			<span class="section-kicker">Carrusel 03 · Orientación en campus</span>
+			<div class="carousel-heading">
+				<h2 id="carousel-3-title">Cómo leer códigos de aula y croquis</h2>
+				<p>Un método sencillo para ubicarte en el campus desde tu primera semana.</p>
+			</div>
+			<div class="carousel" data-carousel>
+				<div class="carousel-window" tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Carrusel 3: códigos de aula y croquis">
+					<div class="carousel-track">
+				<article class="slide-card">
+					<span class="slide-num">Lámina 1 · Portada</span>
+					<img src="imagenes/imagen17.jpg" alt="" loading="lazy" decoding="async">
+					<h3>Cómo leer códigos de aula y croquis sin dar vueltas</h3>
+					<p>Un método simple para ubicarte en el campus desde tu primera semana.</p>
+					<p class="visual-note">Señalética ilustrativa; confirma las ubicaciones en el campus.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 2 · Paso 1</span>
+					<img src="imagenes/imagen18.jpg" alt="" loading="lazy" decoding="async">
+					<h3>1. Separa los datos de tu horario.</h3>
+					<p>Identifica el nombre o código del pabellón o edificio, el nivel o piso y el número exacto del aula o laboratorio.</p>
+					<p class="visual-note">Los códigos del ejemplo son ficticios; consulta tu horario oficial.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 3 · Paso 2</span>
+					<h3>2. Ubícate desde donde estás parado.</h3>
+					<img src="imagenes/imagen4.jpg" alt="" loading="lazy" decoding="async">
+					<p>En el mapa o tablero del campus, busca primero tu punto de ingreso antes de trazar la ruta.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 4 · Paso 3</span>
+					<h3>3. Camina por referencias visibles.</h3>
+					<img src="imagenes/imagen6.jpg" alt="" loading="lazy" decoding="async">
+					<p>Apóyate en ingresos, patios, escaleras y señalética de cada pabellón en lugar de caminar a ciegas.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 5 · Paso 4</span>
+					<h3>4. Pide confirmación puntual.</h3>
+					<img src="imagenes/imagen2.jpg" alt="" loading="lazy" decoding="async">
+					<p>Si un código parece ambiguo o el aula está cerrada, pregunta de forma concreta mostrando tu horario.</p>
+				</article>
+				<article class="slide-card">
+					<span class="slide-num">Lámina 6 · Cierre</span>
+					<h3>Ponlo a prueba en el recorrido interactivo.</h3>
+					<img src="imagenes/imagen1.jpg" alt="" loading="lazy" decoding="async">
+					<p>Practica decisiones de primera semana en <em>Un nuevo comienzo en la UNSA</em> y abre la guía.</p>
+				</article>
+					</div>
+				</div>
+				<div class="carousel-controls" hidden>
+					<button class="carousel-arrow" type="button" data-previous aria-label="Lámina anterior">‹</button>
+					<div class="carousel-pagination" aria-label="Selecciona una lámina"></div>
+					<span class="carousel-status" aria-live="polite"></span>
+					<button class="carousel-arrow" type="button" data-next aria-label="Siguiente lámina">›</button>
+				</div>
+			</div>
+		</section>
+
+		<aside class="next-piece">
+			<div>
+				<h2>Tu Kit Digital te espera</h2>
+				<p>Regresa a la guía de primera semana y servicios universitarios.</p>
+			</div>
+			<a class="button-link" href="Transmedia.html">Ir al Kit Digital <span aria-hidden="true">&nbsp;→</span></a>
+		</aside>
+
+		<footer class="notice">
+			<strong>Licencia:</strong> Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0) · <strong>La Red de Apoyo UNSA</strong> (Arequipa, 2026).
+		</footer>
+	</main>
+	<script>
+		document.querySelectorAll("[data-carousel]").forEach(function (carousel) {
+			var track = carousel.querySelector(".carousel-track");
+			var slides = Array.from(track.children);
+			var controls = carousel.querySelector(".carousel-controls");
+			var pagination = carousel.querySelector(".carousel-pagination");
+			var status = carousel.querySelector(".carousel-status");
+			var previous = carousel.querySelector("[data-previous]");
+			var next = carousel.querySelector("[data-next]");
+			var viewport = carousel.querySelector(".carousel-window");
+			var dots = [];
+			var activeIndex = 0;
+
+			function resizeCarousel() {
+				carousel.style.setProperty("--carousel-height", slides[activeIndex].offsetHeight + "px");
+			}
+
+			slides.forEach(function (_slide, index) {
+				var dot = document.createElement("button");
+				dot.type = "button";
+				dot.className = "carousel-dot";
+				dot.setAttribute("aria-label", "Ir a la lámina " + (index + 1));
+				dot.addEventListener("click", function () {
+					showSlide(index);
+				});
+				pagination.appendChild(dot);
+				dots.push(dot);
+				var slideImages = slides[index].querySelectorAll("img");
+				slideImages.forEach(function (image) {
+					image.addEventListener("load", resizeCarousel);
+				});
+			});
+
+			function showSlide(index) {
+				activeIndex = (index + slides.length) % slides.length;
+				track.style.transform = "translateX(-" + (activeIndex * 100) + "%)";
+				slides.forEach(function (slide, slideIndex) {
+					slide.setAttribute("aria-hidden", String(slideIndex !== activeIndex));
+					slide.setAttribute("aria-roledescription", "diapositiva");
+					slide.setAttribute("aria-label", "Lámina " + (slideIndex + 1) + " de " + slides.length);
+				});
+				dots.forEach(function (dot, dotIndex) {
+					dot.setAttribute("aria-current", String(dotIndex === activeIndex));
+				});
+				status.textContent = "Lámina " + (activeIndex + 1) + " de " + slides.length;
+				resizeCarousel();
+			}
+
+			previous.addEventListener("click", function () {
+				showSlide(activeIndex - 1);
+			});
+			next.addEventListener("click", function () {
+				showSlide(activeIndex + 1);
+			});
+			viewport.addEventListener("keydown", function (event) {
+				if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+					event.preventDefault();
+					showSlide(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
+				}
+			});
+			window.addEventListener("resize", resizeCarousel);
+
+			carousel.classList.add("is-ready");
+			controls.hidden = false;
+			showSlide(activeIndex);
+		});
+	</script>
+</body>
+</html>

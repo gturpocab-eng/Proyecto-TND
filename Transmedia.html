@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Kit Digital y Piezas Transmedia — La Red de Apoyo UNSA</title>
+	<title>Kit Digital UNSA — La Red de Apoyo</title>
 	<style>
 		:root {
 			--ink: #2b1919;
@@ -19,69 +19,192 @@
 		*, *::before, *::after { box-sizing: border-box; }
 		body {
 			margin: 0;
-			background: var(--paper);
+			background:
+				radial-gradient(ellipse at 10% 0%, rgba(223, 140, 25, 0.1), transparent 32rem),
+				var(--paper);
 			color: var(--ink);
 			font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 		}
 		.page {
-			width: min(920px, 100% - 32px);
+			width: min(1080px, 100% - 40px);
 			margin: 28px auto 56px;
 		}
-		.banner {
-			padding: 28px;
+		.site-nav {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 18px;
+			margin-bottom: 20px;
+		}
+		.brand {
+			color: var(--burgundy-dark);
+			font-size: 14px;
+			font-weight: 850;
+			letter-spacing: 0.02em;
+		}
+		.nav-links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+		.nav-links a {
+			padding: 8px 14px;
 			border: 1px solid var(--line);
-			border-left: 6px solid var(--burgundy);
-			border-radius: 16px;
-			background: var(--white);
-			margin-bottom: 28px;
+			border-radius: 999px;
+			background: rgba(255, 253, 248, 0.8);
+			color: var(--burgundy-dark);
+			font-size: 13px;
+			font-weight: 750;
+			text-decoration: none;
+			transition: background 160ms ease, transform 160ms ease;
+		}
+		.nav-links a:hover, .nav-links a[aria-current="page"] {
+			background: var(--burgundy);
+			color: #fff;
+			transform: translateY(-1px);
+		}
+		:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+		.notice a { color: var(--burgundy); font-weight: 700; }
+		.notice a:hover { color: var(--burgundy-dark); }
+		.banner {
+			position: relative;
+			overflow: hidden;
+			padding: clamp(28px, 6vw, 64px);
+			border: 1px solid rgba(125, 23, 55, 0.18);
+			border-radius: 24px;
+			background:
+				linear-gradient(120deg, rgba(255, 253, 248, 0.98) 20%, rgba(248, 234, 216, 0.88)),
+				var(--white);
+			box-shadow: 0 18px 50px rgba(94, 16, 42, 0.08);
+			margin-bottom: 24px;
 		}
 		.eyebrow {
-			display: inline-block;
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			padding: 6px 11px;
+			border-radius: 999px;
+			background: rgba(125, 23, 55, 0.08);
 			font-size: 12px;
 			font-weight: 800;
 			letter-spacing: 0.08em;
 			text-transform: uppercase;
 			color: var(--burgundy);
-			margin-bottom: 8px;
+			margin-bottom: 16px;
 		}
 		h1, h2, h3 {
 			margin-top: 0;
 			color: var(--burgundy-dark);
 			line-height: 1.2;
 		}
-		h1 { font-size: clamp(1.75rem, 3.5vw, 2.4rem); margin-bottom: 10px; }
+		h1 { max-width: 760px; font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -0.045em; margin-bottom: 14px; }
 		h2 {
 			font-size: 1.4rem;
-			padding-bottom: 8px;
-			border-bottom: 2px solid var(--line);
-			margin-top: 36px;
-			margin-bottom: 18px;
+			padding-bottom: 10px;
+			border-bottom: 1px solid var(--line);
+			margin-top: 42px;
+			margin-bottom: 20px;
 		}
-		h3 { font-size: 1.1rem; margin-bottom: 6px; }
+		h3 { font-size: 1.1rem; margin-bottom: 8px; }
 		p { color: var(--muted); margin-top: 0; }
+		.lead { max-width: 680px; font-size: clamp(1rem, 2vw, 1.18rem); }
+		.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+		.button-link, .print-btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 44px;
+			padding: 10px 18px;
+			border: 1px solid var(--burgundy);
+			border-radius: 999px;
+			background: var(--burgundy);
+			color: #fff;
+			font: inherit;
+			font-size: 14px;
+			font-weight: 750;
+			text-decoration: none;
+			cursor: pointer;
+			transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+		}
+		.button-link:hover, .print-btn:hover {
+			background: var(--burgundy-dark);
+			box-shadow: 0 8px 20px rgba(94, 16, 42, 0.16);
+			transform: translateY(-1px);
+		}
+		.button-link.secondary {
+			border-color: var(--line);
+			background: var(--white);
+			color: var(--burgundy-dark);
+		}
+		.button-link.secondary:hover { background: var(--surface); }
 		.notice {
 			padding: 16px 20px;
 			border-radius: 12px;
 			background: var(--surface);
 			border: 1px solid var(--line);
 			color: var(--ink);
-			margin-bottom: 20px;
+			margin-bottom: 24px;
 			font-size: 14.5px;
+		}
+		.checklist-feature {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+			gap: 22px;
+			align-items: center;
+			padding: 20px;
+			border: 1px solid var(--line);
+			border-radius: 18px;
+			background: var(--white);
+			box-shadow: 0 10px 28px rgba(94, 16, 42, 0.05);
+		}
+		.checklist-feature img {
+			display: block;
+			width: 100%;
+			max-width: 300px;
+			justify-self: center;
+			border: 1px solid var(--line);
+			border-radius: 14px;
+			box-shadow: 0 8px 24px rgba(43, 25, 25, 0.08);
+		}
+		.section-kicker {
+			display: inline-block;
+			margin-bottom: 5px;
+			color: var(--ochre);
+			font-size: 12px;
+			font-weight: 850;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
 		}
 		.checklist {
 			list-style: none;
 			padding: 0;
-			margin: 0 0 24px;
+			margin: 14px 0 0;
 			display: grid;
 			gap: 10px;
 		}
 		.checklist li {
-			padding: 12px 16px;
-			border-radius: 10px;
-			background: var(--white);
-			border: 1px solid var(--line);
+			position: relative;
+			padding: 11px 14px 11px 42px;
+			border-radius: 11px;
+			background: var(--paper);
+			border: 1px solid rgba(228, 211, 188, 0.8);
 			color: var(--ink);
 			font-size: 15px;
+		}
+		.checklist li::before {
+			content: "✓";
+			position: absolute;
+			left: 14px;
+			top: 11px;
+			display: grid;
+			width: 20px;
+			height: 20px;
+			place-items: center;
+			border-radius: 50%;
+			background: rgba(223, 140, 25, 0.16);
+			color: var(--burgundy);
+			font-size: 12px;
+			font-weight: 900;
 		}
 		.cards {
 			display: grid;
@@ -91,216 +214,128 @@
 		}
 		.card {
 			padding: 18px;
-			border-radius: 12px;
+			border-radius: 15px;
 			background: var(--white);
 			border: 1px solid var(--line);
+			box-shadow: 0 8px 24px rgba(94, 16, 42, 0.045);
+			transition: transform 160ms ease, box-shadow 160ms ease;
 		}
-		.slides-grid {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-			gap: 16px;
-			margin-bottom: 24px;
+		.card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(94, 16, 42, 0.1); }
+		.card h3 { display: flex; align-items: center; gap: 9px; }
+		.card h3::before {
+			content: "";
+			width: 9px;
+			height: 9px;
+			flex: 0 0 9px;
+			border-radius: 50%;
+			background: var(--ochre);
 		}
-		.slide-card {
-			padding: 16px;
-			border-radius: 12px;
-			background: var(--white);
-			border: 1px solid var(--line);
-		}
-		.slide-card img {
-			display: block;
-			width: 100%;
-			aspect-ratio: 1 / 1;
-			object-fit: cover;
-			border-radius: 8px;
-			margin-bottom: 12px;
-			border: 1px solid var(--line);
-		}
-		.slide-num {
-			display: inline-block;
-			font-size: 12px;
-			font-weight: 800;
-			color: var(--ochre);
-			margin-bottom: 4px;
-		}
-		.print-btn {
-			margin-top: 12px;
-			padding: 10px 18px;
-			border: 0;
-			border-radius: 10px;
-			background: var(--burgundy);
+		.next-piece {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 18px;
+			margin-top: 30px;
+			padding: 22px 24px;
+			border-radius: 17px;
+			background: var(--burgundy-dark);
 			color: #fff;
-			font-weight: 700;
-			cursor: pointer;
 		}
-		.print-btn:hover { background: var(--burgundy-dark); }
+		.next-piece h2 { margin: 0 0 6px; padding: 0; border: 0; color: #fff; font-size: 1.25rem; }
+		.next-piece p { margin: 0; color: rgba(255, 255, 255, 0.78); }
+		.next-piece .button-link { border-color: #fff; background: #fff; color: var(--burgundy-dark); }
+		.next-piece .button-link:hover { background: var(--surface); }
+		.print-btn { margin: 0; }
+		footer { margin-top: 32px; }
+		@media (max-width: 700px) {
+			.page { width: min(100% - 24px, 1080px); margin-top: 14px; }
+			.site-nav { align-items: flex-start; flex-direction: column; }
+			.checklist-feature { grid-template-columns: 1fr; }
+			.checklist-feature img { width: min(100%, 290px); }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			*, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+		}
 		@media print {
-			.print-btn { display: none; }
+			.print-btn, .site-nav, .next-piece { display: none; }
 			body { background: #fff; }
 			.page { width: 100%; margin: 0; }
+			.banner, .card, .checklist-feature { box-shadow: none; }
 		}
 	</style>
 </head>
 <body>
 	<main class="page">
+		<nav class="site-nav" aria-label="Navegación principal">
+			<span class="brand">La Red de Apoyo UNSA</span>
+			<div class="nav-links">
+				<a href="Transmedia.html" aria-current="page">01 · Kit Digital</a>
+				<a href="Piezas-Transmedia.html">02 · Piezas transmedia</a>
+			</div>
+		</nav>
+
 		<header class="banner">
-			<span class="eyebrow">La Red de Apoyo UNSA · Versión A</span>
-			<h1>Kit Digital UNSA y Piezas Transmedia Complementarias</h1>
-			<p>Guía práctica para ingresantes de la Universidad Nacional de San Agustín de Arequipa (UNSA) y compilación de las láminas de los tres carruseles (1080×1080 px).</p>
-			<button class="print-btn" type="button" onclick="window.print()">Guardar o imprimir como PDF</button>
+			<span class="eyebrow">Kit Digital · Pieza 01 de 02</span>
+			<h1>Tu primera semana en la UNSA, con más claridad.</h1>
+			<p class="lead">Una guía práctica para ubicarte, resolver dudas frecuentes y encontrar los servicios universitarios que te acompañan al empezar.</p>
+			<div class="hero-actions">
+				<a class="button-link" href="Piezas-Transmedia.html">Explorar las piezas transmedia <span aria-hidden="true">&nbsp;→</span></a>
+				<button class="print-btn" type="button" onclick="window.print()">Guardar o imprimir como PDF</button>
+			</div>
 		</header>
 
 		<div class="notice">
-			<strong>Aviso de alcance y privacidad:</strong> Este material es de carácter estudiantil orientativo y no reemplaza oficinas administrativas, trámites formales ni reglamentos oficiales de la UNSA, ni brinda atención clínica o psicológica. Ante cualquier trámite, fecha vigente o necesidad de apoyo especializado, acude a <strong>Bienestar Universitario</strong> y al portal oficial <strong>https://www.unsa.edu.pe/</strong>. Esta guía y el ecosistema no solicitan CUI, DNI, correo personal ni datos sensibles.
+			<strong>Alcance y privacidad:</strong> Este material es orientativo y no reemplaza oficinas administrativas, trámites ni reglamentos oficiales de la UNSA, ni brinda atención clínica o psicológica. Para información vigente o apoyo especializado, acude a <strong>Bienestar Universitario</strong> y al <a href="https://www.unsa.edu.pe/" target="_blank" rel="noopener noreferrer">portal oficial de la UNSA</a>. Esta guía no solicita CUI, DNI, correo personal ni datos sensibles.
 		</div>
 
-		<h2>1. Kit Digital UNSA — Checklist de la primera semana</h2>
-		<ul class="checklist">
-			<li><strong>Ubica tus espacios clave:</strong> Identifica en el horario y en el croquis el pabellón o bloque, el piso y el número de aula antes de la hora de inicio.</li>
-			<li><strong>Llega con margen el primer día:</strong> Dar unos minutos extra te permite ubicar escaleras, ingresos y señalética sin apresurarte.</li>
-			<li><strong>Revisa tus canales institucionales:</strong> Consulta horarios, cursos y comunicados en los medios oficiales de tu escuela profesional y de la UNSA.</li>
-			<li><strong>Conoce los servicios gratuitos para estudiantes:</strong> Infórmate sobre biblioteca, comedor universitario, tutoría y Bienestar Universitario.</li>
-			<li><strong>Pregunta sin temor:</strong> Consultar a compañeros, tutores pares o áreas correspondientes resuelve dudas rápidas que a veces se arrastran por semanas.</li>
-			<li><strong>Guarda este material sin conexión:</strong> Ten este documento disponible en tu teléfono para consultarlo aun sin datos móviles.</li>
-		</ul>
+		<section aria-labelledby="checklist-title">
+			<span class="section-kicker">Antes y durante tus primeros días</span>
+			<h2 id="checklist-title">Checklist de la primera semana</h2>
+			<div class="checklist-feature">
+				<div>
+					<p>Pequeños pasos para orientarte y comenzar con confianza:</p>
+					<ul class="checklist">
+						<li><strong>Ubica tus espacios clave:</strong> Identifica en tu horario el pabellón o bloque, piso y número de aula.</li>
+						<li><strong>Llega con margen:</strong> Así podrás reconocer ingresos, escaleras y señalética sin apurarte.</li>
+						<li><strong>Revisa canales institucionales:</strong> Consulta horarios, cursos y comunicados en los medios oficiales.</li>
+						<li><strong>Conoce los servicios:</strong> Infórmate sobre biblioteca, comedor, tutoría y Bienestar Universitario.</li>
+						<li><strong>Pregunta sin temor:</strong> Compañeros, tutores pares y áreas de orientación pueden resolver dudas.</li>
+						<li><strong>Guarda esta guía:</strong> Tenla disponible en tu teléfono para consultarla sin conexión.</li>
+					</ul>
+				</div>
+				<img src="imagenes/imagen3.jpg" alt="Checklist de la primera semana: ubica aulas y croquis, consulta trámites y servicios gratuitos, y pregunta sin pena.">
+			</div>
+		</section>
 
-		<h2>2. Servicios universitarios y enlaces oficiales vigentes</h2>
-		<div class="cards">
-			<article class="card">
-				<h3>Portal institucional UNSA</h3>
-				<p>Consulta noticias, facultades, servicios y enlaces oficiales vigentes en <a href="https://www.unsa.edu.pe/" target="_blank" rel="noopener noreferrer">unsa.edu.pe</a>.</p>
-			</article>
-			<article class="card">
-				<h3>Comedor y Bienestar Universitario</h3>
-				<p>Las fechas, requisitos y turnos cambian cada semestre; revísalos directamente en los canales oficiales de la UNSA.</p>
-			</article>
-			<article class="card">
-				<h3>Biblioteca y trámites</h3>
-				<p>Verifica horarios de atención, sedes y procedimientos académicos únicamente en fuentes institucionales vigentes.</p>
-			</article>
-		</div>
+		<section aria-labelledby="services-title">
+			<span class="section-kicker">Consulta siempre las fuentes institucionales</span>
+			<h2 id="services-title">Servicios universitarios y enlaces oficiales</h2>
+			<div class="cards">
+				<article class="card">
+					<h3>Portal institucional UNSA</h3>
+					<p>Consulta noticias, facultades, servicios y enlaces oficiales vigentes en <a href="https://www.unsa.edu.pe/" target="_blank" rel="noopener noreferrer">unsa.edu.pe</a>.</p>
+				</article>
+				<article class="card">
+					<h3>Comedor y Bienestar Universitario</h3>
+					<p>Las fechas, requisitos y turnos cambian cada semestre; revísalos directamente en los canales oficiales de la UNSA.</p>
+				</article>
+				<article class="card">
+					<h3>Biblioteca y trámites</h3>
+					<p>Verifica horarios de atención, sedes y procedimientos académicos únicamente en fuentes institucionales vigentes.</p>
+				</article>
+			</div>
+		</section>
 
-		<h2>3. Carrusel 1: «5 dudas que nadie pregunta el primer día»</h2>
-		<div class="slides-grid">
-			<article class="slide-card">
-				<span class="slide-num">Lámina 1 · Portada</span>
-				<h3>5 dudas que nadie pregunta el primer día en la UNSA</h3>
-				<p>Empezar con dudas es normal. Lo que ayuda es tener pasos claros.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 2 · Duda 1</span>
-				<h3>¿Cómo leer el código de mi aula?</h3>
-				<p>Ubica primero el pabellón o bloque, luego el piso y el número de aula. Llega antes de la hora para revisar el croquis del área.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 3 · Duda 2</span>
-				<h3>¿Y si me da vergüenza preguntar?</h3>
-				<p>Preguntar ahorra vueltas innecesarias. Consulta con compañeros, tutores pares o en los puntos de orientación del campus.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 4 · Duda 3</span>
-				<h3>¿Dónde reviso horarios y avisos reales?</h3>
-				<p>Confía solo en los canales oficiales de tu escuela y plataformas institucionales de la UNSA, no en rumores de pasillo.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 5 · Dudas 4 y 5</span>
-				<h3>¿Tengo que entender todo hoy?</h3>
-				<p>No. La primera semana es para ubicar lo básico (aulas, biblioteca, comedor, trámites y Bienestar Universitario) e ir asentando tu rutina paso a paso.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 6 · Cierre + QR</span>
-				<h3>Explora el recorrido completo y el Kit Digital</h3>
-				<p>Mira <em>Mi Primer Día</em> (4:20), prueba la historia interactiva en Twine y descarga el Kit Digital. (Incluir código QR hacia la Landing).</p>
-			</article>
-		</div>
+		<aside class="next-piece">
+			<div>
+				<h2>¿Listo para explorar?</h2>
+				<p>Continúa con los tres carruseles de orientación para ingresantes.</p>
+			</div>
+			<a class="button-link" href="Piezas-Transmedia.html">Ver las piezas transmedia <span aria-hidden="true">&nbsp;→</span></a>
+		</aside>
 
-		<h2>4. Carrusel 2: «Guía exprés del comedor y biblioteca»</h2>
-		<div class="slides-grid">
-			<article class="slide-card">
-				<span class="slide-num">Lámina 1 · Portada</span>
-				<h3>Guía exprés: comedor universitario y biblioteca</h3>
-				<p>Lo esencial para aprovechar servicios gratuitos sin perderte en el intento.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 2 · Ubicación</span>
-				<h3>Ubica el acceso antes de que empiece el movimiento.</h3>
-				<p>Revisa el plano del campus y consulta en tu facultad o en los canales oficiales cómo se organiza el acceso para ingresantes.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 3 · Comedor</span>
-				<h3>Comedor: organiza tus tiempos con anticipación.</h3>
-				<p>Verifica requisitos vigentes, horarios y normas directamente en los medios oficiales de la UNSA.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 4 · Biblioteca</span>
-				<h3>Biblioteca: tu espacio de estudio y consulta.</h3>
-				<p>Ideal para repasar entre clases o avanzar trabajos. Revisa horarios y reglas en fuentes oficiales.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 5 · Vigencia</span>
-				<h3>Las fechas y requisitos cambian cada semestre.</h3>
-				<p>Guarda el portal oficial de la UNSA para confirmar siempre información vigente.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 6 · Cierre + QR</span>
-				<h3>Lleva este resumen en tu celular.</h3>
-				<p>Accede al Kit Digital en PDF y a la cápsula de audio <em>Guía universitaria</em> (1:55). (Incluir código QR hacia la Landing).</p>
-			</article>
-		</div>
-
-		<h2>5. Carrusel 3: «Cómo leer códigos de aula y croquis»</h2>
-		<div class="slides-grid">
-			<article class="slide-card">
-				<span class="slide-num">Lámina 1 · Portada</span>
-				<h3>Cómo leer códigos de aula y croquis sin dar vueltas</h3>
-				<p>Un método simple para ubicarte en el campus desde tu primera semana.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 2 · Paso 1</span>
-				<h3>1. Separa los datos de tu horario.</h3>
-				<p>Identifica el nombre o código del pabellón o edificio, el nivel o piso y el número exacto del aula o laboratorio.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 3 · Paso 2</span>
-				<h3>2. Ubícate desde donde estás parado.</h3>
-				<img src="Gemini_Generated_Image_l17aonl17aonl17a (3).jpg" alt="Lámina 2. Ubícate desde donde estás parado. En el mapa o tablero del campus, busca primero tu punto de ingreso antes de trazar la ruta.">
-				<p>En el mapa o tablero del campus, busca primero tu punto de ingreso antes de trazar la ruta.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 4 · Paso 3</span>
-				<h3>3. Camina por referencias visibles.</h3>
-				<img src="Gemini_Generated_Image_4angnf4angnf4ang.jpg" alt="Lámina 3. Camina por referencias visibles. Apóyate en ingresos, patios, escaleras y señalética de cada pabellón en lugar de caminar a ciegas.">
-				<p>Apóyate en ingresos, patios, escaleras y señalética de cada pabellón en lugar de caminar a ciegas.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 5 · Paso 4</span>
-				<h3>4. Pide confirmación puntual.</h3>
-				<img src="Gemini_Generated_Image_4angnf4angnf4ang (1).jpg" alt="Lámina 4. Pide confirmación puntual. Si un código parece ambiguo o el aula está cerrada, pregunta de forma concreta mostrando tu horario.">
-				<p>Si un código parece ambiguo o el aula está cerrada, pregunta de forma concreta mostrando tu horario.</p>
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Lámina 6 · Cierre + QR</span>
-				<h3>Ponlo a prueba en el recorrido interactivo.</h3>
-				<img src="Gemini_Generated_Image_4angnf4angnf4ang (2).jpg" alt="Lámina Ponlo a prueba en el recorrido interactivo. Practica decisiones de primera semana en Un nuevo comienzo en la UNSA y abre la guía.">
-				<p>Practica decisiones de primera semana en <em>Un nuevo comienzo en la UNSA</em> y abre la guía. (Incluir código QR hacia Twine / Landing).</p>
-			</article>
-		</div>
-
-		<h2>6. Láminas visuales de respaldo adjuntas</h2>
-		<div class="slides-grid">
-			<article class="slide-card">
-				<span class="slide-num">Checklist · Kit Digital</span>
-				<h3>Checklist de la primera semana</h3>
-				<img src="Gemini_Generated_Image_uw882huw882huw88.jpg" alt="Lámina Checklist de la primera semana: ubica aulas y croquis, consulta trámites y servicios gratuitos, y pregunta sin pena.">
-			</article>
-			<article class="slide-card">
-				<span class="slide-num">Vigencia · Carrusel 2</span>
-				<h3>Las fechas y requisitos cambian cada semestre</h3>
-				<img src="Gemini_Generated_Image_l17aonl17aonl17a (2).jpg" alt="Lámina Las fechas y requisitos cambian cada semestre. Guarda el portal oficial de la UNSA para confirmar siempre información vigente.">
-			</article>
-		</div>
-
-		<footer class="notice" style="margin-top: 28px;">
+		<footer class="notice">
 			<strong>Licencia:</strong> Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0) · <strong>La Red de Apoyo UNSA</strong> (Arequipa, 2026).
 		</footer>
 	</main>
