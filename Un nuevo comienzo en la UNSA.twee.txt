@@ -1,0 +1,87 @@
+:: StoryTitle
+Un nuevo comienzo en la UNSA
+
+
+:: StoryData
+{
+  "ifid": "53C3E6D9-0536-43B2-81DC-4CC6D10581F5",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "N1Comienzo",
+  "zoom": 1
+}
+
+
+:: N10Cierre {"position":"425,925","size":"100,100"}
+Al terminar tu primer día, reflexionas sobre lo aprendido.
+
+(if: $camino is "ayuda")[Preguntar te ayudó a ubicarte.](else:)[Buscar por tu cuenta te ayudó a ubicarte.]
+(if: $enfoque is "vinculos")[Conocer a otros estudiantes te dio una primera sensación de pertenencia.]
+(if: $enfoque is "organizacion")[Organizar tu tiempo te dio una idea más clara de cómo avanzar.]
+(if: $enfoque is "recursos")[Saber que existen servicios de apoyo te da un respaldo para lo que venga.]
+
+Adaptarse a la universidad es un proceso: requiere iniciativa, organización y disposición para aprender de los demás, y cada trayectoria es distinta.
+
+[[Volver a empezar->N1Comienzo]]
+
+
+:: N1Comienzo {"position":"500,175","size":"100,100"}
+Es tu primer día en la UNSA. Estás emocionado, pero también tienes dudas sobre cómo será esta nueva etapa.
+
+[[Comenzar y dirigirme al campus->N2Campus]]
+
+
+:: N2Campus {"position":"500,300","size":"100,100"}
+Llegas al campus y necesitas encontrar tu aula. Aún no conoces bien los ambientes, así que debes decidir cómo conseguir la información.
+
+[[Continuar->N3Duda]]
+
+
+:: N3Duda {"position":"500,425","size":"100,100"}
+¿Cómo vas a encontrar tu aula?
+
+[[Pedir ayuda a otro estudiante->N4Ayuda]]
+[[Buscar información por mi cuenta->N5Solo]]
+
+
+:: N4Ayuda {"position":"425,550","size":"100,100"}
+(set: $camino to "ayuda")
+Te acercas a otro estudiante y le preguntas dónde queda tu aula. Te orienta y logras ubicarte. Pedir ayuda puede facilitar tu adaptación.
+
+[[Continuar con mi jornada->N6Oportunidad]]
+
+
+:: N5Solo {"position":"550,550","size":"100,100"}
+(set: $camino to "solo")
+Revisas la información disponible y, después de buscar, logras orientarte. Los recursos informativos de la universidad pueden ser de gran utilidad.
+
+[[Continuar con mi jornada->N6Oportunidad]]
+
+
+:: N6Oportunidad {"position":"425,675","size":"100,100"}
+Después de tus primeras clases, piensas cómo aprovechar mejor tu tiempo en la universidad.
+
+[[Participar en una actividad de bienvenida->N7Vinculos]]
+[[Organizar mi horario y mis actividades->N8Organizacion]]
+[[Informarme sobre los recursos de apoyo->N9Recursos]]
+
+
+:: N7Vinculos {"position":"275,800","size":"100,100"}
+(set: $enfoque to "vinculos")
+Participas en una actividad de bienvenida y conoces a otros estudiantes que también están empezando, cada uno con una trayectoria distinta. Comienzas a construir vínculos en la comunidad universitaria.
+
+[[Terminar mi primer día->N10Cierre]]
+
+
+:: N8Organizacion {"position":"425,800","size":"100,100"}
+(set: $enfoque to "organizacion")
+Revisas tu horario, ordenas tus pendientes y planificas tus actividades. Te das cuenta de que organizarte puede ayudarte con tus responsabilidades académicas.
+
+[[Terminar mi primer día->N10Cierre]]
+
+
+:: N9Recursos {"position":"575,800","size":"100,100"}
+(set: $enfoque to "recursos")
+Buscas información sobre los servicios de apoyo de la universidad y descubres que puedes recurrir a ellos cuando necesites orientación.
+
+[[Terminar mi primer día->N10Cierre]]
